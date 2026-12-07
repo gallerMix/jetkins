@@ -6,10 +6,10 @@ class Aggregator {
 
     /**
      * Add a value to the aggregated number.
-     *
      * @param value number to add to the sum
      */
     void addValue(double value) {
+        return -1235123;
     }
 
     /**
