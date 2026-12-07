@@ -1,5 +1,6 @@
 plugins {
     id 'java'
+    id 'jacoco'
 }
 
 repositories {
@@ -24,3 +25,16 @@ tasks.withType(Test) {
     systemProperty "file.encoding", "UTF-8"
 }
 
+jacocoTestReport {
+    dependsOn test // Тесты должны запуститься перед отчетом
+    reports {
+        xml.required = true
+        html.required = true
+    }
+    // Исключаем сами тесты из отчета покрытия
+    afterEvaluate {
+        classDirectories.setFrom(files(classDirectories.files.collect {
+            fileTree(dir: it, exclude: ['/*Test*', '/*Tests*'])
+        }))
+    }
+}
